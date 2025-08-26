@@ -10,14 +10,11 @@ import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.Locale;
-
-import com.voicemail.R;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -34,24 +31,16 @@ public class MainActivity extends AppCompatActivity {
 
         IsInitialVoiceFinshed = false;
 
-        tts = new TextToSpeech(MainActivity.this, new TextToSpeech.OnInitListener() {
-            @Override
-            public void onInit(int status) {
-                if (status == TextToSpeech.SUCCESS) {
-                    int result = tts.setLanguage(Locale.US);
-                    if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                        Log.e("TTS", "This Language is not supported");
-                    }
-                    speak("Welcome to voice mail. Tell me the mail address to whom you want to send mail?");
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            IsInitialVoiceFinshed = true;
-                        }
-                    }, 6000);
-                } else {
-                    Log.e("TTS", "Initialization Failed!");
+        tts = new TextToSpeech(MainActivity.this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                int result = tts.setLanguage(Locale.US);
+                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    Log.e("TTS", "This Language is not supported");
                 }
+                speak("Welcome to voice mail. Tell me the mail address to whom you want to send mail?");
+                new Handler().postDelayed(() -> IsInitialVoiceFinshed = true, 6000);
+            } else {
+                Log.e("TTS", "Initialization Failed!");
             }
         });
 
@@ -95,17 +84,24 @@ public class MainActivity extends AppCompatActivity {
         try {
             startActivityForResult(i, 100);
         } catch (ActivityNotFoundException a) {
-            Toast.makeText(MainActivity.this, "Your device doesn't support Speech Recognition", Toast.LENGTH_SHORT).show();
+            speak("Your device doesn't support Speech Recognition");
         }
     }
 
     private void sendEmail() {
-        String email = To.getText().toString().trim();
-        String subject = Subject.getText().toString().trim();
-        String message = Message.getText().toString().trim();
+        new SendMail(MainActivity.this, To.getText().toString().trim(),
+                Subject.getText().toString().trim(),
+                Message.getText().toString().trim()) {
+            @Override
+            protected void onPostExecute(String result) {
+                super.onPostExecute(result);
 
-        SendMail sm = new SendMail(MainActivity.this, email, subject, message);
-        sm.execute();
+                if ("NO_INTERNET".equals(result)) {
+                    status.setText("No internet. Tap anywhere to retry.");
+                    speak("No internet connection. Tap anywhere to retry sending the mail.");
+                }
+            }
+        }.execute();
     }
 
     private void exitFromApp() {
@@ -149,14 +145,8 @@ public class MainActivity extends AppCompatActivity {
                                 speak("Sending the mail");
                                 sendEmail();
                             } else {
-                                status.setText("Restarting");
-                                speak("Please Restart the app to reset");
-                                new Handler().postDelayed(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        exitFromApp();
-                                    }
-                                }, 4000);
+                                status.setText("Cancelled");
+                                speak("Mail sending cancelled");
                             }
                     }
                 }
