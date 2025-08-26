@@ -1,91 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:background="#faa519"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical"
-    android:onClick = "layoutClicked"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="@color/backgroundColor"
+    android:padding="@dimen/padding_medium"
+    android:onClick="layoutClicked">
 
+    <!-- Header -->
     <RelativeLayout
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="#e8e8e7"
-        android:orientation="horizontal"
-        android:layout_alignParentTop="true">
+        android:background="@color/colorPrimary">
 
-        <TextView android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Current Status"
-            android:textColor="#2582C5"
-            android:layout_marginLeft="25dp"
-            android:textSize="18sp"
-            android:textStyle="bold"
+        <TextView
             android:id="@+id/status"
-            android:layout_gravity="center_horizontal|center_vertical"
-            android:layout_centerVertical="true"
-            android:layout_centerHorizontal="true" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="VoiceMail"
+            android:textColor="@color/backgroundColor"
+            android:textSize="@dimen/text_size_title"
+            android:textStyle="bold" />
 
     </RelativeLayout>
 
-
-    <LinearLayout android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginBottom="30dp"
+    <!-- Main Content Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/graybackground">
+        android:background="@drawable/graybackground"
+        android:padding="@dimen/padding_medium"
+        android:layout_marginTop="@dimen/padding_medium">
 
-        <ImageView android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:background="@drawable/voicemail"
-            android:layout_marginTop="15dp"
-            android:layout_gravity="center_horizontal"/>
+        <!-- Mic Icon -->
+        <ImageView
+            android:id="@+id/ivMic"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/padding_large"
+            android:src="@drawable/voicemaill"
+            android:contentDescription="@string/tap_on_mic" />
 
-        <TextView android:layout_width="fill_parent"
-            android:layout_height="45dp"
-            android:text="To:"
-            android:textColor="#4C4D4F"
-            android:background="#f3f3f3"
-            android:paddingTop="7dp"
-            android:paddingLeft="7dp"
+        <!-- To Field -->
+        <TextView
             android:id="@+id/to"
-            android:layout_marginTop="30dp"/>
-        <TextView android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="45dp"
-            android:text="Subject:"
-            android:background="#f3f3f3"
+            android:layout_marginTop="@dimen/padding_large"
+            android:background="@color/resultBackground"
+            android:paddingLeft="@dimen/padding_medium"
+            android:paddingTop="@dimen/padding_small"
+            android:text="To:"
+            android:textColor="@color/primaryText" />
+
+        <!-- Subject Field -->
+        <TextView
             android:id="@+id/subject"
-            android:paddingTop="7dp"
-            android:textColor="#4C4D4F"
-            android:paddingLeft="7dp"
-            android:layout_marginTop="15dp"/>
-        <TextView android:layout_width="fill_parent"
-            android:layout_height="130dp"
-            android:text="Message:"
-            android:background="#f3f3f3"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginTop="@dimen/padding_medium"
+            android:background="@color/resultBackground"
+            android:paddingLeft="@dimen/padding_medium"
+            android:paddingTop="@dimen/padding_small"
+            android:text="Subject:"
+            android:textColor="@color/primaryText" />
+
+        <!-- Message Field -->
+        <TextView
             android:id="@+id/message"
-            android:paddingTop="7dp"
-            android:textColor="#4C4D4F"
-            android:paddingLeft="7dp"
-            android:layout_marginTop="15dp"/>
-        <Button android:layout_width="190dp"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:layout_marginTop="@dimen/padding_medium"
+            android:background="@color/resultBackground"
+            android:paddingLeft="@dimen/padding_medium"
+            android:paddingTop="@dimen/padding_small"
+            android:text="Message:"
+            android:textColor="@color/primaryText" />
+
+        <!-- Submit Button -->
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="190dp"
             android:layout_height="38dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:text="submit"
-            android:textColor="#fff"
-            android:background="@drawable/btn"/>
+            android:layout_marginTop="@dimen/padding_medium"
+            android:background="@drawable/btn"
+            android:text="Submit"
+            android:textColor="@color/backgroundColor" />
 
     </LinearLayout>
-
-    <LinearLayout android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-    </LinearLayout>
-
 
 </LinearLayout>
